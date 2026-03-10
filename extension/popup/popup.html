@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understudy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Understudy</h1>
+
+    <!-- Tab bar -->
+    <div class="tab-bar">
+      <button class="tab active" data-tab="record">Record</button>
+      <button class="tab" data-tab="workflows">Workflows</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+
+    <!-- ═══ Record tab ═══ -->
+    <div class="tab-panel active" id="panel-record">
+      <p class="subtitle" id="statusText">Ready</p>
+
+      <div class="controls">
+        <button id="btnRecord" class="btn btn-record">Record</button>
+        <button id="btnStop" class="btn btn-stop" disabled>Stop</button>
+        <button id="btnPlay" class="btn btn-play" disabled>Play</button>
+      </div>
+
+      <div class="info" id="eventInfo" style="display: none;">
+        <span id="eventCount">0</span> events recorded
+      </div>
+
+      <div class="workflow-info" id="workflowInfo" style="display: none;">
+        <h3 id="workflowName"></h3>
+        <div class="params" id="paramsSection" style="display: none;">
+          <h4>Parameters</h4>
+          <div id="paramInputs"></div>
+        </div>
+      </div>
+
+      <div class="run-status" id="runStatus" style="display: none;">
+        <span class="status-badge" id="runBadge"></span>
+      </div>
+
+      <details class="settings">
+        <summary>Settings</summary>
+        <label>API URL
+          <input type="text" id="apiUrl" placeholder="http://localhost:17900">
+        </label>
+        <label>Auth Token
+          <input type="text" id="authToken" placeholder="Bearer token">
+        </label>
+        <button id="btnSaveSettings" class="btn btn-small">Save</button>
+      </details>
+    </div>
+
+    <!-- ═══ Workflows tab ═══ -->
+    <div class="tab-panel" id="panel-workflows">
+      <div id="workflowList" class="item-list">
+        <p class="empty-msg">Loading…</p>
+      </div>
+    </div>
+
+    <!-- ═══ History tab ═══ -->
+    <div class="tab-panel" id="panel-history">
+      <div id="historyList" class="item-list">
+        <p class="empty-msg">Loading…</p>
+      </div>
+    </div>
+  </div>
+  <script src="../utils/api_client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

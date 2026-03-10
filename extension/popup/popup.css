@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  padding: 16px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e94560;
+}
+
+/* ── Tab bar ─────────────────────────────────────────────── */
+
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  background: #16213e;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 6px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: #aaa;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab.active {
+  background: #0f3460;
+  color: #fff;
+}
+
+.tab:hover:not(.active) {
+  color: #eee;
+}
+
+/* ── Tab panels ──────────────────────────────────────────── */
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* ── Record tab (existing styles) ────────────────────────── */
+
+.subtitle {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-record {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-stop {
+  background: #f5a623;
+  color: #1a1a2e;
+}
+
+.btn-play {
+  background: #0f3460;
+  color: #fff;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #16213e;
+  color: #eee;
+  border-radius: 4px;
+  flex: none;
+}
+
+.info {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+}
+
+.workflow-info {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.workflow-info h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.params h4 {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.params input {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 4px;
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #eee;
+  font-size: 12px;
+}
+
+.run-status {
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.pending { background: #f5a623; color: #1a1a2e; }
+.status-badge.running { background: #0f3460; color: #eee; }
+.status-badge.success { background: #2ecc71; color: #1a1a2e; }
+.status-badge.failed  { background: #e94560; color: #fff; }
+.status-badge.healing { background: #9b59b6; color: #fff; }
+
+.settings {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.settings summary {
+  cursor: pointer;
+  color: #aaa;
+}
+
+.settings label {
+  display: block;
+  margin-top: 6px;
+  color: #aaa;
+}
+
+.settings input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 2px;
+  background: #16213e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #eee;
+  font-size: 12px;
+}
+
+/* ── Workflow & History list items ────────────────────────── */
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.list-item {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.list-item:hover {
+  background: #1b2a4a;
+}
+
+.list-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.list-item-meta {
+  font-size: 11px;
+  color: #888;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge-deployed {
+  background: #2ecc71;
+  color: #1a1a2e;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.badge-draft {
+  background: #555;
+  color: #ccc;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}

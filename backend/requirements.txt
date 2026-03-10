@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+mangum==0.19.0
+boto3==1.36.14
+pydantic==2.10.5
+pydantic-settings==2.7.1
+nova-act==0.1.6
+python-jose[cryptography]==3.3.0
+httpx==0.28.1
